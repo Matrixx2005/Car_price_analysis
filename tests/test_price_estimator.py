@@ -58,8 +58,12 @@ def test_estimate_page_without_a_saved_model_explains_how_to_make_one(monkeypatc
     assert not app.exception and "src.intervals" in app.info[0].value
 
 
-@pytest.mark.skipif(not pe.available() or pe.version_mismatch(pe.load_meta() if pe.available() else {}) is not None,
-                    reason="needs models/price_model.joblib saved with this scikit-learn version")
+needs_usable_model = pytest.mark.skipif(
+    not pe.available() or pe.version_mismatch(pe.load_meta() if pe.available() else {}) is not None,
+    reason="needs models/price_model.joblib saved with this scikit-learn version")
+
+
+@needs_usable_model
 def test_estimate_page_gives_a_price_inside_its_interval():
     app = _app().run()
     app.sidebar.radio[0].set_value("Ước tính giá").run()
@@ -70,7 +74,7 @@ def test_estimate_page_gives_a_price_inside_its_interval():
     assert 0 < low < price < high
 
 
-@pytest.mark.skipif(not pe.available(), reason="needs models/price_model_meta.json")
+@needs_usable_model
 def test_changing_the_brand_updates_the_model_list_before_submitting():
     app = _app().run()
     app.sidebar.radio[0].set_value("Ước tính giá").run()
@@ -78,3 +82,13 @@ def test_changing_the_brand_updates_the_model_list_before_submitting():
     other = sorted(meta["choices"]["brand_models"])[-1]
     app.selectbox[0].set_value(other).run()
     assert app.selectbox[1].options[:-1] == meta["choices"]["brand_models"][other]
+
+
+@pytest.mark.skipif(not pe.available(), reason="needs models/price_model_meta.json")
+def test_estimate_page_with_another_scikit_learn_version_only_warns(monkeypatch):
+    app = _app()
+    monkeypatch.setattr(pe, "version_mismatch", lambda meta: "phiên bản khác")
+    app.run()
+    app.sidebar.radio[0].set_value("Ước tính giá").run()
+    assert not app.exception and len(app.selectbox) == 0
+    assert "requirements-lock.txt" in app.warning[0].value

@@ -24,7 +24,7 @@ Máy ít nhân hơn (4-8 nhân) sẽ lâu hơn tỉ lệ thuận với số nhâ
    - Không thấy `.venv`? Chạy trong terminal: `.\.venv\Scripts\python -m ipykernel install --user --name car-price --display-name "Car price (.venv)"` rồi chọn kernel `Car price (.venv)`.
 4. Chạy lần lượt từng ô (**Shift+Enter**) từ trên xuống:
    - Ô 1 (chuẩn bị) → Ô 2 (công tắc `RUN_HEAVY = False`, **giữ nguyên False**) → Bước 1 `main.py` → Bước 2 pytest → Bước 3 demo → Bước 4 sinh báo cáo → Bước 6 xem báo cáo.
-5. Kết quả mong đợi: bước 1 kết thúc bằng `Done. n_clean = 94266 | train/test = 75457 / 18809`; bước 2 báo `126 passed` khi đã cài `requirements-ui.txt` (85 kiểm thử dự án + 9 kiểm thử giao diện + 5 kiểm thử thực hành + 27 kiểm thử phần cải tiến).
+5. Kết quả mong đợi: bước 1 kết thúc bằng `Done. n_clean = 94266 | train/test = 75457 / 18809`; bước 2 báo `127 passed` khi đã cài `requirements-ui.txt` (85 kiểm thử dự án + 9 kiểm thử giao diện + 5 kiểm thử thực hành + 28 kiểm thử phần cải tiến).
 
 Khi báo cáo, ưu tiên giao diện `app.py` hoặc mở output đã lưu trong notebook
 01, 03, 04, 05; không cần bấm **Run All**. Notebook 00 và 02 là công cụ chạy

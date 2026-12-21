@@ -9,18 +9,19 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: |
-            requirements.txt
-            requirements-ui.txt
-      - name: Cài thư viện
+            requirements-lock.txt
+            requirements-ui-lock.txt
+      # Exact versions (lock files): the saved price model is only loaded with the scikit-learn version that made it.
+      - name: Cài thư viện (đúng phiên bản)
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt -r requirements-ui.txt
+          python -m pip install -r requirements-lock.txt -r requirements-ui-lock.txt
       # data/processed/train.parquet is not in git: tests that need it are skipped here.
       - name: Chạy pytest
         run: python -m pytest -q -p no:cacheprovider -rs
