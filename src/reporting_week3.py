@@ -67,7 +67,7 @@ def verify_claims(c: dict) -> list[tuple[str, str, bool]]:
         pm = ci[(ci.kind == "paired_mae_diff")]
         sel = frozen["selected_model"]
         rows = pm[pm["name"].str.startswith(f"{sel}_tuned - ")]
-        add("W6", "Mô hình được chọn tốt hơn từng mô hình tuned khác với xác suất bootstrap ≥ 95% (khoảng tin cậy của hiệu MAE nằm dưới 0)", len(rows) > 0 and (rows["ci_high"] < 0).all())
+        add("W6", "Mô hình được chọn có khoảng tin cậy bootstrap 95% của hiệu MAE nằm hoàn toàn dưới 0 so với từng mô hình tuned khác", len(rows) > 0 and (rows["ci_high"] < 0).all())
         te = c["errors"]
         pb = te["price_band"].set_index("key")
         add("W7", "MAE tuyệt đối tăng theo khoảng giá (xe đắt có MAE lớn nhất) nhưng MedAPE của nhóm giá cao không vượt MedAPE của nhóm giá thấp nhất",
@@ -98,6 +98,8 @@ _Mọi số liệu được tính từ `reports/tables/week3_*.csv`, `reports/we
 ## 1. Mục tiêu, phạm vi và quy tắc bảo vệ tập test
 
 Tuần 3 (1) tinh chỉnh siêu tham số của bốn mô hình, (2) quyết định hai việc còn treo từ tuần 2: xử lý xe giá cực cao và gom danh mục hiếm của `model_version`, (3) **chốt cấu hình**, rồi (4) đánh giá **đúng một lần** trên tập test và phân tích phần dư.
+
+**Phần bổ sung đã hoàn tất:** xem [báo cáo bổ sung tuần 3](week3_extra_report.md) để biết kết quả boosting CV trên toàn train, chẩn đoán overfit, độ quan trọng đặc trưng và đường cong học kiểm tra giả thuyết về Random Forest. Các kết quả test và cấu hình đóng băng trong báo cáo này được giữ nguyên.
 
 **Quy trình chống rò rỉ (được cưỡng chế bằng code và test):**
 
@@ -232,7 +234,7 @@ def section_test(c):
     pm = ci[ci.kind == "paired_mae_diff"].copy()
     pm["so sánh (MAE của B − A)"] = pm["name"]
     pm["95% CI của hiệu"] = pm.apply(lambda r: f"{r['ci_low']:,.0f} – {r['ci_high']:,.0f}", axis=1)
-    pm["xác suất B tốt hơn A"] = pm["share_b_better"].map(lambda v: f"{v * 100:.1f}%")
+    pm["tỷ lệ mẫu bootstrap B tốt hơn A"] = pm["share_b_better"].map(lambda v: f"{v * 100:.1f}%")
     t = m.set_index("name")
     cvrows = [{"mô hình": MODEL_LABEL[x], "MAE CV (train, 20k)": f["models"][x]["final"]["cv"]["mae_mean"], "MAE test": t.loc[f"{x}_tuned", "mae"],
                "chênh lệch %": (t.loc[f"{x}_tuned", "mae"] / f["models"][x]["final"]["cv"]["mae_mean"] - 1) * 100} for x in MODELS]
@@ -246,7 +248,9 @@ Mỗi mô hình được huấn luyện lại trên **toàn bộ train** ({c['n_
 
 **So sánh cặp (bootstrap theo nhóm):**
 
-{md_table(pm[['so sánh (MAE của B − A)', '95% CI của hiệu', 'xác suất B tốt hơn A']])}
+{md_table(pm[['so sánh (MAE của B − A)', '95% CI của hiệu', 'tỷ lệ mẫu bootstrap B tốt hơn A']])}
+
+Tỷ lệ trên là tỷ lệ mẫu bootstrap có MAE của B thấp hơn A; không phải xác suất hậu nghiệm rằng B tốt hơn A trong tổng thể.
 
 **MAE ước lượng bằng CV so với MAE trên test (cấu hình đã tinh chỉnh):**
 
@@ -339,8 +343,8 @@ def section_discussion(c):
                         "không còn tối ưu khi huấn luyện trên 75.000 dòng, nơi cây sâu hơn có lợi. Ngược lại, tinh chỉnh giúp rõ rệt Ridge (chủ yếu nhờ log giá), SVR và KNN. "
                         "**Lưu ý:** cấu hình mặc định của Random Forest cho MAE test thấp nhất toàn bộ, nhưng đó là quan sát sau khi đã dùng test; không được dùng nó để chọn lại mô hình (sẽ biến tập test thành tập chọn). Muốn kết luận chắc chắn cần dữ liệu giữ lại mới hoặc CV trên toàn bộ train.")
         s = errs["sensitivity"].set_index("name").loc[f"{sel}_tuned"]
-        bits.append(f"7. **R² thấp là do nhãn lỗi, không phải do mô hình tệ.** R² của {MODEL_LABEL[sel]} là {s['r2']:.2f} nhưng chỉ cần bỏ {int(s['n_flagged_excluded'])} tin bị gắn cờ giá nghi lỗi (BMW 316 giá 9,5 triệu EUR) thì lên {s['r2_without_flagged']:.2f}; "
-                    f"5 dự đoán sai nhất gây {s['share_sse_top5_errors_pct']:.0f}% tổng sai số bình phương. Vì vậy báo cáo dùng MAE/MedAPE làm chỉ số chính.")
+        bits.append(f"7. **R² nhạy với nhãn nghi lỗi và các sai số cực lớn.** R² của {MODEL_LABEL[sel]} là {s['r2']:.2f} nhưng nếu bỏ {int(s['n_flagged_excluded'])} tin bị gắn cờ giá nghi lỗi (BMW 316 giá 9,5 triệu EUR) thì lên {s['r2_without_flagged']:.2f}; "
+                    f"5 dự đoán sai nhất gây {s['share_sse_top5_errors_pct']:.0f}% tổng sai số bình phương. Đây là phân tích độ nhạy, chưa xác minh nhãn với nguồn độc lập và không thay thế kết quả chính trên toàn test. Vì vậy báo cáo dùng MAE/MedAPE làm chỉ số chính.")
         pb = errs["price_band"].set_index("key")
         rest = pb["medape_pct"].iloc[1:]
         bits.append(f"8. **Xe đắt là điểm yếu.** MedAPE gần như đều ở các nhóm giá từ {pb.index[1]} trở lên ({rest.min():.1f}% đến {rest.max():.1f}%; nhóm {pb.index[0]} cao hơn: {pb['medape_pct'].iloc[0]:.1f}%), nhưng MAE tuyệt đối tăng theo giá và mô hình dự đoán thấp hơn thực tế khoảng {abs(pb['bias'].iloc[-1]):,.0f} EUR với xe từ 160.000 EUR (xe hiếm, ít mẫu huấn luyện).")

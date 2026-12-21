@@ -1,0 +1,3 @@
+# Viewer only: no ML/Jupyter dependencies required.
+pandas>=2.2,<4
+streamlit>=1.50,<2

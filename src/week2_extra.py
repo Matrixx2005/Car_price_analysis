@@ -125,7 +125,7 @@ def run(quick: bool = False) -> None:
                 tasks.append((model, enc, sc, k, frac, tr, va))
     print(f"{len(tasks)} tasks", flush=True)
     t0 = time.time()
-    out = Parallel(n_jobs=-1, verbose=5)(
+    out = Parallel(n_jobs=1 if quick else -1, verbose=0 if quick else 5)(
         delayed(run_task)(m, e, s, k, f, X, y, groups, tr, va, n_repeats) for m, e, s, k, f, tr, va in tasks)
 
     folds_df = pd.DataFrame([r for rows, _, _ in out for r in rows])

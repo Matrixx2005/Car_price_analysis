@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 .pytest_cache/
+.viewer-test-tmp/
 .ipynb_checkpoints/
 *.part
 data/raw/*
@@ -12,3 +13,7 @@ data/processed/*
 !data/**/.gitkeep
 reports/*.log
 reports/*.err
+reports/tables/week2_quick_check.csv
+reports/tables/week2_extra_*_quick.csv
+reports/figures/week2_extra_*_quick.png
+reports/week2_extra_meta_quick.json

@@ -1,1 +1,1 @@
-85 passed (python -m pytest -v: tuần 1 gồm 25 test, tuần 2 gồm 29 test (4 test của bạn Thơ), tuần 3 và phần bổ sung gồm 31 test)
+99 passed (rà soát 2026-11-20; đã cài requirements-ui.txt): 85 kiểm thử dự án, 9 kiểm thử giao diện và 5 kiểm thử thực hành. Lệnh: .venv\Scripts\python -m pytest -q -p no:cacheprovider --basetemp=.viewer-test-tmp/practice-final

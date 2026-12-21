@@ -107,7 +107,7 @@ Lưu ý khi đọc: giá trung vị theo nhóm đều kèm số quan sát n; nh�
 
 **Tệp chính:** `src/` (config, download_dataset, load_data, profiling, data_validation, cleaning, feature_engineering, split_data, eda, reporting, adapters/), `tests/`, `main.py`, `notebooks/01_exploratory_data_analysis.ipynb`, `reports/*.md`, `reports/figures/`, `reports/tables/`, `data/interim/*.parquet`, `data/processed/{train,test}.parquet`, `split_manifest.csv`, `split_metadata.json`.
 
-**Kiểm thử:** 85 passed (python -m pytest -v: tuần 1 gồm 25 test, tuần 2 gồm 29 test (4 test của bạn Thơ), tuần 3 và phần bổ sung gồm 31 test)
+**Kiểm thử:** 99 passed (rà soát 2026-11-20; đã cài requirements-ui.txt): 85 kiểm thử dự án, 9 kiểm thử giao diện và 5 kiểm thử thực hành. Chi tiết lệnh chạy: `tables/pytest_summary.txt`.
 
 **Vấn đề chưa giải quyết:**
 

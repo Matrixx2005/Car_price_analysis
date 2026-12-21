@@ -8,7 +8,24 @@ Tiến độ:
 - **Tuần 2:** lưới Encoding × Scaling × Mô hình (KNN, Ridge, SVR, Random Forest) bằng GroupKFold trên train; phân tích bổ sung sai số train–validation, baseline theo fold, đường cong học tập, phần dư và độ quan trọng đặc trưng (`src/week2_extra.py`).
 - **Tuần 3:** tinh chỉnh, đóng băng cấu hình, đánh giá cuối một lần trên test.
 
-## Bắt đầu nhanh (người mới clone repo)
+## Mở để báo cáo ngay (không chạy lại thí nghiệm)
+
+Trên máy Windows đã cài giao diện, bấm đúp `XEM_KET_QUA.cmd`, hoặc chạy:
+
+```powershell
+.\.venv\Scripts\python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Nếu chưa có Streamlit: `.\.venv\Scripts\python -m pip install -r requirements-ui.txt`.
+Giao diện sử dụng bảng/biểu đồ có sẵn, không cần tải dataset hoặc có `train.parquet`/
+`test.parquet`. Khi trình bày, không chạy `main.py`, các lệnh thí nghiệm hay
+`src.final_eval`; xem notebook 03–05 bằng output đã lưu nếu cần phương án dự phòng.
+
+Rà soát ngày 20/11/2026: **99 kiểm thử đạt** khi đã cài `requirements-ui.txt`
+(85 kiểm thử dự án + 9 kiểm thử giao diện + 5 kiểm thử thực hành). Xem `TIEN_DO_TUAN3.md` để chốt
+các con số và giới hạn cần nói khi báo cáo.
+
+## Bắt đầu nhanh (người mới clone repo, muốn tái lập dữ liệu)
 
 Yêu cầu: Python 3.13 (3.12 trở lên), Git, khoảng 2 GB ổ đĩa trống, kết nối mạng (tải 548 MB dữ liệu từ Zenodo, một lần).
 
@@ -54,7 +71,7 @@ python -m src.experiments --confirm    # xác nhận trên toàn bộ train (~16
 python -m src.week2_analysis           # bảng tổng hợp + biểu đồ
 python -m src.reporting_week2          # sinh reports/week2_report.md (tự kiểm chứng 14 phát biểu)
 python -m src.week2_extra              # phân tích bổ sung (~10-20 phút, 12 lõi); --quick để chạy thử, --plots để vẽ lại hình
-python -m pytest -v                    # 85 test
+python -m pytest -v                    # 99 test nếu đã cài requirements-ui.txt
 ```
 `src.week2_extra` chạy lại đúng cấu hình tốt nhất của mỗi mô hình trên cùng tập con 20.001 dòng và cùng 5 GroupKFold, ghi thêm:
 sai số trên phần train và phần validation từng fold (nhận diện quá khớp/chưa khớp), baseline trung vị theo fold,
@@ -73,7 +90,7 @@ python -m src.week3_select                    # đóng băng cấu hình
 python -m src.final_eval                      # đánh giá test, CHỈ MỘT LẦN (chương trình từ chối lần hai)
 python -m src.week3_analysis                  # bảng/biểu đồ + phân tích phần dư
 python -m src.reporting_week3                 # sinh reports/week3_report.md
-python -m pytest -v                           # 85 test
+python -m pytest -v                           # 99 test nếu đã cài requirements-ui.txt
 ```
 Mọi lựa chọn chỉ dựa trên CV trên train; tập test chỉ được đọc bởi `src/final_eval.py`. Xem `HUONG_DAN_TUAN3.md` và `reports/week3_report.md`.
 
@@ -106,6 +123,49 @@ Tải `autoscout24_dataset_20251108.csv` (548.610.318 byte, MD5 `b23a122cc51baf7
 | `data/processed/` | `train.parquet`, `test.parquet`, `split_manifest.csv`, `split_metadata.json` |
 | `reports/` | `week1_report.md` (báo cáo chính), `cleaning_log.md`, `feature_selection.md`, `leakage_risks.md`, `data_dictionary.md`, `dataset_profile.md`, `validation_report.md`, `stats.json`, `figures/`, `tables/` |
 | `notebooks/01_exploratory_data_analysis.ipynb` | EDA đầy đủ (đã chạy, có output) |
+
+## Giao diện xem kết quả (chỉ đọc)
+
+Không cần tải dataset hoặc chạy lại thí nghiệm. Cài riêng các thư viện giao diện:
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements-ui.txt
+.\.venv\Scripts\python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Mở `http://localhost:8501`. Giao diện có 5 mục: **Tổng quan, Dữ liệu, Tuần 2,
+Tuần 3, Phần dư**. Mỗi mục cho chọn bảng/biểu đồ có sẵn, tìm văn bản trong
+bảng, sắp xếp theo cột và tải bảng CSV gốc. Nếu thiếu file kết quả, giao diện
+hiện thông báo thay vì tự chạy lại pipeline.
+
+`app.py` chỉ dùng các CSV/PNG trong danh sách cho phép ở `result_viewer.py`,
+giới hạn đường dẫn trong `reports/` kể cả khi có liên kết trỏ ra ngoài.
+Không import pipeline hoặc `src.config`, không mở `data/`, không huấn luyện,
+không gọi `final_eval` và không ghi vào bảng kết quả. Các bảng `week3_test_*`
+là kết quả đã xuất của lần đánh giá cuối; việc xem chúng không đọc tập test.
+CV trên train và kết quả test được ghi nhãn riêng; không chọn lại mô hình
+dựa trên kết quả test.
+
+Linux/macOS: dùng `.venv/bin/python` thay cho `.\.venv\Scripts\python`.
+
+## Thực hành tại chỗ (chỉ dùng train)
+
+Mở `notebooks/06_thuc_hanh_nhanh.ipynb`, chọn kernel `.venv`. Notebook đã chạy
+và lưu output: thống kê/vẽ phân bố, kiểm tra giao nhóm, chạy baseline + 5 mô hình,
+đổi điền khuyết, đổi siêu tham số, thử scaling, GridSearchCV nhỏ, vẽ đường cong
+kiểm định và phần dư. Mỗi thao tác có ô riêng để sửa khi vấn đáp.
+
+```powershell
+.\.venv\Scripts\python -m src.practice --rows 2000 --folds 3
+# Dựng và chạy lại notebook thực hành nếu cần:
+.\.venv\Scripts\python -X utf8 build_practice_notebook.py --execute
+```
+
+Thực hành dùng khoảng 2.000 dòng lấy theo nguyên nhóm xe từ train và 3 fold;
+không đọc test, không thay cấu hình đóng băng. Kết quả minh họa nằm trong
+`reports/practice/`, không thay thế các kết quả chính. Tăng số dòng/siêu tham số
+có thể làm thời gian chạy tăng. Các lệnh `src.experiments --quick` và
+`src.week2_extra --quick` chạy tuần tự để giảm chi phí tạo tiến trình Windows.
 
 ## Lineage
 Hash raw, số dòng từng bước, quy tắc, phiên bản thư viện, seed, ngày xử lý: `data/raw/SOURCE.json`, `reports/stats.json`, `reports/tables/scope_funnel.csv`, `data/processed/split_metadata.json`.

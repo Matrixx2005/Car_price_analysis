@@ -199,7 +199,7 @@ def section_conclusion(c):
 - **Overfit:** {c['diag_short']}
 - **Biến quyết định giá:** {c['top_text']}
 - **Giả thuyết về Random Forest:** {c['crossover_short']}
-- **Hàm ý cho báo cáo chính:** các kết quả tập test của tuần 3 **không đổi**. Nếu muốn so sánh boosting với bốn mô hình đã đóng băng trên test thì cần một tập giữ lại mới (dữ liệu mới hoặc chia lại từ đầu), không được dùng lại tập test hiện tại.
+- **Hàm ý cho báo cáo chính:** các kết quả tập test của tuần 3 **không đổi**. Nếu muốn so sánh boosting với bốn mô hình đã đóng băng trên test thì cần một tập giữ lại độc lập chưa từng dùng để huấn luyện hoặc ra quyết định, ưu tiên dữ liệu thu thập mới. Chia lại dữ liệu đã dùng không tự tạo ra một tập test độc lập; không dùng lại tập test hiện tại để chọn mô hình.
 
 ## 7. Giới hạn
 
