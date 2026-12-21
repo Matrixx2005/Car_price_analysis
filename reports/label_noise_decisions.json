@@ -1,0 +1,140 @@
+{
+  "dev20k/rf_tuned": {
+    "baseline_mae": 7351.225921449486,
+    "candidates": {
+      "week1_rule": {
+        "mae": 7367.67808175231,
+        "wins": 2
+      },
+      "oof_x5": {
+        "mae": 7644.299142705495,
+        "wins": 4
+      },
+      "oof_x3": {
+        "mae": 7641.916625552476,
+        "wins": 4
+      },
+      "oof_x2": {
+        "mae": 7637.497878310906,
+        "wins": 4
+      }
+    },
+    "chosen": "none",
+    "chosen_mae": 7351.225921449486
+  },
+  "full/hgb_best": {
+    "baseline_mae": 5880.385974132326,
+    "candidates": {
+      "week1_rule": {
+        "mae": 5804.04391298855,
+        "wins": 4
+      },
+      "oof_x5": {
+        "mae": 6038.789272982699,
+        "wins": 1
+      },
+      "oof_x3": {
+        "mae": 6161.164807497683,
+        "wins": 0
+      },
+      "oof_x2": {
+        "mae": 6088.545556391748,
+        "wins": 1
+      }
+    },
+    "chosen": "week1_rule",
+    "chosen_mae": 5804.04391298855
+  },
+  "dev20k/svr_tuned": {
+    "baseline_mae": 7976.834823226205,
+    "candidates": {
+      "week1_rule": {
+        "mae": 7977.302994291526,
+        "wins": 2
+      },
+      "oof_x5": {
+        "mae": 8031.4277480129795,
+        "wins": 1
+      },
+      "oof_x3": {
+        "mae": 8062.743107910855,
+        "wins": 3
+      },
+      "oof_x2": {
+        "mae": 8105.263131750658,
+        "wins": 1
+      }
+    },
+    "chosen": "none",
+    "chosen_mae": 7976.834823226205
+  },
+  "dev20k/hgb_best": {
+    "baseline_mae": 6960.113512297054,
+    "candidates": {
+      "week1_rule": {
+        "mae": 7082.729668896488,
+        "wins": 1
+      },
+      "oof_x5": {
+        "mae": 7448.045246831808,
+        "wins": 0
+      },
+      "oof_x3": {
+        "mae": 7451.168816271859,
+        "wins": 2
+      },
+      "oof_x2": {
+        "mae": 7309.7293473555255,
+        "wins": 2
+      }
+    },
+    "chosen": "none",
+    "chosen_mae": 6960.113512297054
+  },
+  "dev20k/knn_tuned": {
+    "baseline_mae": 9153.885467670565,
+    "candidates": {
+      "week1_rule": {
+        "mae": 9301.884842148182,
+        "wins": 2
+      },
+      "oof_x5": {
+        "mae": 9344.281659168239,
+        "wins": 1
+      },
+      "oof_x3": {
+        "mae": 9409.646679020403,
+        "wins": 1
+      },
+      "oof_x2": {
+        "mae": 9498.682370297025,
+        "wins": 1
+      }
+    },
+    "chosen": "none",
+    "chosen_mae": 9153.885467670565
+  },
+  "dev20k/ridge_tuned": {
+    "baseline_mae": 9440.86944251366,
+    "candidates": {
+      "week1_rule": {
+        "mae": 9439.096293801933,
+        "wins": 3
+      },
+      "oof_x5": {
+        "mae": 9435.532792682476,
+        "wins": 4
+      },
+      "oof_x3": {
+        "mae": 9391.549598228286,
+        "wins": 5
+      },
+      "oof_x2": {
+        "mae": 9338.378647972679,
+        "wins": 5
+      }
+    },
+    "chosen": "oof_x2",
+    "chosen_mae": 9338.378647972679
+  }
+}

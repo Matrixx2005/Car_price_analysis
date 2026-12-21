@@ -1,0 +1,81 @@
+{
+  "scope": "label_noise",
+  "n_rows": 75457,
+  "n_splits": 5,
+  "seed": 42,
+  "train_fingerprint": "4b912d149784e7536b4dd319a1161a71",
+  "sklearn": "1.9",
+  "onehot_min_frequency": 10,
+  "num": [
+    "production_year",
+    "vehicle_age",
+    "mileage_km",
+    "power_kw",
+    "engine_cc",
+    "nr_seats"
+  ],
+  "cat_main": [
+    "brand",
+    "model",
+    "fuel_type",
+    "transmission",
+    "body_type",
+    "country_code",
+    "seller_type",
+    "drive_train",
+    "body_color"
+  ],
+  "cat_with_version": [
+    "brand",
+    "model",
+    "fuel_type",
+    "transmission",
+    "body_type",
+    "country_code",
+    "seller_type",
+    "drive_train",
+    "body_color",
+    "model_version"
+  ],
+  "log_numeric": [
+    "mileage_km",
+    "power_kw",
+    "engine_cc"
+  ],
+  "models": {
+    "knn": "KNeighborsRegressor(n_jobs=1, n_neighbors=10, weights='distance')",
+    "ridge": "Ridge()",
+    "svr": "TransformedTargetRegressor(regressor=SVR(C=10.0), transformer=StandardScaler())",
+    "rf": "RandomForestRegressor(min_samples_leaf=2, n_jobs=1, random_state=42)"
+  },
+  "n_dev": 20001,
+  "inner_splits": 5,
+  "candidates": {
+    "none": null,
+    "week1_rule": "week1",
+    "oof_x5": 5.0,
+    "oof_x3": 3.0,
+    "oof_x2": 2.0
+  },
+  "reference_factor": 3.0,
+  "configs": {
+    "knn_tuned": "0ed2e03a00d7",
+    "ridge_tuned": "858ac41eba8c",
+    "svr_tuned": "04030258ed18",
+    "rf_tuned": "876e4f734420",
+    "hgb_best": "c08b30ae0ba7"
+  },
+  "cleaner": "c08b30ae0ba7",
+  "models_by_data": {
+    "dev20k": [
+      "rf_tuned",
+      "svr_tuned",
+      "hgb_best",
+      "knn_tuned",
+      "ridge_tuned"
+    ],
+    "full": [
+      "hgb_best"
+    ]
+  }
+}

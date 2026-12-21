@@ -26,6 +26,11 @@ PAGES = {
         "tables": ("week3_summary_all", "week3_tune_vs_default", "week3_grouping_effect", "week3_extremes_effect", "week3_hgb_vs_models_fullcv", "week3_hgb_summary", "week3_test_metrics", "week3_test_bootstrap_ci", "week3_test_sensitivity"),
         "figures": ("week3_tuning", "week3_grouping", "week3_extremes", "week3_hgb", "week3_test_models", "week3_cv_vs_test"),
     },
+    "Cải tiến": {
+        "note": "Sau tuần 3, chỉ dùng train (CV theo nhóm xe): lọc nhãn nghi lỗi khỏi dòng huấn luyện và khoảng giá 90% (conformal). Kết quả test tuần 3 không đổi.",
+        "tables": ("label_noise_summary", "label_noise_flagged_examples", "intervals_coverage_summary"),
+        "figures": ("improvements_label_noise", "improvements_intervals"),
+    },
     "Phần dư": {
         "note": "Tuần 2: chẩn đoán ngoài fold trên train. Tuần 3: sai số test đã xuất sẵn. Biểu đồ được hiển thị nguyên bản, không tính lại dự đoán.",
         "tables": ("week2_extra_train_vs_valid", "week2_extra_summary", "week2_extra_permutation_importance", "week2_extra_learning_curve", "week3_diag_summary", "week3_importance_summary", "week3_test_errors_by_price_band", "week3_test_errors_by_brand", "week3_test_errors_by_country", "week3_test_errors_by_fuel_type", "week3_test_errors_by_age_band", "week3_test_errors_by_worst"),
