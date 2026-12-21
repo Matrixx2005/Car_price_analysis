@@ -7,6 +7,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+# The real train split is not in git (data/processed is ignored), e.g. on GitHub Actions.
+HAS_TRAIN_DATA = (Path(__file__).resolve().parents[1] / "data" / "processed" / "train.parquet").exists()
+needs_train_data = pytest.mark.skipif(not HAS_TRAIN_DATA, reason="needs data/processed/train.parquet (not in git)")
+
 
 def make_raw(n: int = 12) -> pd.DataFrame:
     """Small synthetic raw frame with AutoScout24 column names (tests only; never used in reports)."""

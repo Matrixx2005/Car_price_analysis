@@ -8,6 +8,8 @@ _Mọi số liệu được tính từ `reports/tables/week3_*.csv`, `reports/we
 
 Tuần 3 (1) tinh chỉnh siêu tham số của bốn mô hình, (2) quyết định hai việc còn treo từ tuần 2: xử lý xe giá cực cao và gom danh mục hiếm của `model_version`, (3) **chốt cấu hình**, rồi (4) đánh giá **đúng một lần** trên tập test và phân tích phần dư.
 
+**Phần bổ sung đã hoàn tất:** xem [báo cáo bổ sung tuần 3](week3_extra_report.md) để biết kết quả boosting CV trên toàn train, chẩn đoán overfit, độ quan trọng đặc trưng và đường cong học kiểm tra giả thuyết về Random Forest. Các kết quả test và cấu hình đóng băng trong báo cáo này được giữ nguyên.
+
 **Quy trình chống rò rỉ (được cưỡng chế bằng code và test):**
 
 1. Mọi lựa chọn (siêu tham số, log giá, cắt xe giá cao, gom danh mục, mô hình được chọn) chỉ dựa trên **cross-validation trên tập train** (GroupKFold 5 fold theo nhóm xe, cùng tập con 20,001 dòng và cùng các fold như tuần 2).
@@ -169,7 +171,7 @@ Mỗi mô hình được huấn luyện lại trên **toàn bộ train** (75,457
 
 **So sánh cặp (bootstrap theo nhóm):**
 
-| so sánh (MAE của B − A) | 95% CI của hiệu | xác suất B tốt hơn A |
+| so sánh (MAE của B − A) | 95% CI của hiệu | tỷ lệ mẫu bootstrap B tốt hơn A |
 |---|---|---|
 | knn_tuned - knn_default | -523 – -152 | 100.0% |
 | ridge_tuned - ridge_default | -7,324 – -5,884 | 100.0% |
@@ -178,6 +180,8 @@ Mỗi mô hình được huấn luyện lại trên **toàn bộ train** (75,457
 | rf_tuned - knn_tuned | -1,044 – -70 | 98.4% |
 | rf_tuned - ridge_tuned | -2,665 – -1,214 | 100.0% |
 | rf_tuned - svr_tuned | -268 – 631 | 18.3% |
+
+Tỷ lệ trên là tỷ lệ mẫu bootstrap có MAE của B thấp hơn A; không phải xác suất hậu nghiệm rằng B tốt hơn A trong tổng thể.
 
 **MAE ước lượng bằng CV so với MAE trên test (cấu hình đã tinh chỉnh):**
 
@@ -287,7 +291,7 @@ Lưu ý: ước lượng CV dùng tập con 20k dòng và các mô hình nhỏ h
 4. **Mô hình được chọn bằng CV:** Random Forest (MAE test 7,061 EUR, R² 0.51, MedAPE 9.3%). Mô hình ngây thơ (luôn đoán trung vị) có MAE 33,581 EUR, nên mọi mô hình đã tinh chỉnh giảm sai số hơn 70%.
 5. **CV và test không hoàn toàn đồng ý.** Thứ hạng theo MAE CV: Random Forest < SVR < KNN < Ridge; theo MAE test: SVR < Random Forest < KNN < Ridge. Khác biệt giữa hai mô hình dẫn đầu nằm trong khoảng bất định (xem so sánh cặp ở mục 7), nên không thể khẳng định mô hình nào tốt hơn một cách chắc chắn.
 6. **Tinh chỉnh không giúp mô hình được chọn trên test.** Random Forest đã tinh chỉnh có MAE test 7,061 EUR so với 6,557 EUR của cấu hình mặc định (hiệu MAE 95% CI 323 đến 667 EUR). Một giải thích hợp lý (chưa kiểm chứng riêng) là siêu tham số được chọn trên 16.000 dòng huấn luyện (cây nông hơn và ít đặc trưng mỗi lần chia hơn để đủ nhanh) không còn tối ưu khi huấn luyện trên 75.000 dòng, nơi cây sâu hơn có lợi. Ngược lại, tinh chỉnh giúp rõ rệt Ridge (chủ yếu nhờ log giá), SVR và KNN. **Lưu ý:** cấu hình mặc định của Random Forest cho MAE test thấp nhất toàn bộ, nhưng đó là quan sát sau khi đã dùng test; không được dùng nó để chọn lại mô hình (sẽ biến tập test thành tập chọn). Muốn kết luận chắc chắn cần dữ liệu giữ lại mới hoặc CV trên toàn bộ train.
-7. **R² thấp là do nhãn lỗi, không phải do mô hình tệ.** R² của Random Forest là 0.51 nhưng chỉ cần bỏ 1 tin bị gắn cờ giá nghi lỗi (BMW 316 giá 9,5 triệu EUR) thì lên 0.87; 5 dự đoán sai nhất gây 93% tổng sai số bình phương. Vì vậy báo cáo dùng MAE/MedAPE làm chỉ số chính.
+7. **R² nhạy với nhãn nghi lỗi và các sai số cực lớn.** R² của Random Forest là 0.51 nhưng nếu bỏ 1 tin bị gắn cờ giá nghi lỗi (BMW 316 giá 9,5 triệu EUR) thì lên 0.87; 5 dự đoán sai nhất gây 93% tổng sai số bình phương. Đây là phân tích độ nhạy, chưa xác minh nhãn với nguồn độc lập và không thay thế kết quả chính trên toàn test. Vì vậy báo cáo dùng MAE/MedAPE làm chỉ số chính.
 8. **Xe đắt là điểm yếu.** MedAPE gần như đều ở các nhóm giá từ 10-20k trở lên (7.5% đến 12.4%; nhóm <10k cao hơn: 24.4%), nhưng MAE tuyệt đối tăng theo giá và mô hình dự đoán thấp hơn thực tế khoảng 23,653 EUR với xe từ 160.000 EUR (xe hiếm, ít mẫu huấn luyện).
 
 ## 10. Kết luận cho môn học
@@ -320,7 +324,7 @@ Các phát biểu định tính được máy tính kiểm tra lại với bản
 | W3 | Mô hình được chọn bằng CV cũng có MAE test thấp nhất trong 4 mô hình đã tinh chỉnh | KHÔNG ĐÚNG |
 | W4 | MAE test lệch không quá 30% so với MAE CV ở mọi mô hình đã tinh chỉnh | ĐÚNG |
 | W5 | Thứ hạng 4 mô hình theo MAE test trùng thứ hạng theo MAE CV | KHÔNG ĐÚNG |
-| W6 | Mô hình được chọn tốt hơn từng mô hình tuned khác với xác suất bootstrap ≥ 95% (khoảng tin cậy của hiệu MAE nằm dưới 0) | KHÔNG ĐÚNG |
+| W6 | Mô hình được chọn có khoảng tin cậy bootstrap 95% của hiệu MAE nằm hoàn toàn dưới 0 so với từng mô hình tuned khác | KHÔNG ĐÚNG |
 | W7 | MAE tuyệt đối tăng theo khoảng giá (xe đắt có MAE lớn nhất) nhưng MedAPE của nhóm giá cao không vượt MedAPE của nhóm giá thấp nhất | ĐÚNG |
 | W8 | Mô hình được chọn dự đoán thấp hơn giá thực của xe >= 160.000 EUR (sai số có dấu âm) | ĐÚNG |
 | W10 | Cấu hình tinh chỉnh của mô hình được chọn KHÔNG tệ hơn cấu hình mặc định trên test (khoảng tin cậy của hiệu MAE không nằm hoàn toàn trên 0) | KHÔNG ĐÚNG |

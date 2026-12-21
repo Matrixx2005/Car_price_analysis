@@ -6,7 +6,7 @@
 
 | Bước | Thời gian (máy 16 nhân) | Có cần chạy lại không? |
 |---|---|---|
-| Tuần 1: `main.py` (tải 548 MB + làm sạch + chia dữ liệu) | 2-5 phút | **Có**, chạy một lần để tạo `train.parquet`/`test.parquet` |
+| Tuần 1: `main.py` (tải 548 MB + làm sạch + chia dữ liệu) | 2-5 phút | Chỉ khi cần tái lập dữ liệu; không cần để xem kết quả đã lưu |
 | Kiểm thử `pytest` | < 1 phút | Nên chạy |
 | `demo.py`, sinh bảng/biểu đồ/báo cáo từ kết quả có sẵn | < 1 phút | Nên chạy |
 | Tuần 2 lưới thí nghiệm (`src.experiments`) | ~10 phút | Không cần (có sẵn) |
@@ -24,9 +24,13 @@ Máy ít nhân hơn (4-8 nhân) sẽ lâu hơn tỉ lệ thuận với số nhâ
    - Không thấy `.venv`? Chạy trong terminal: `.\.venv\Scripts\python -m ipykernel install --user --name car-price --display-name "Car price (.venv)"` rồi chọn kernel `Car price (.venv)`.
 4. Chạy lần lượt từng ô (**Shift+Enter**) từ trên xuống:
    - Ô 1 (chuẩn bị) → Ô 2 (công tắc `RUN_HEAVY = False`, **giữ nguyên False**) → Bước 1 `main.py` → Bước 2 pytest → Bước 3 demo → Bước 4 sinh báo cáo → Bước 6 xem báo cáo.
-5. Kết quả mong đợi: bước 1 kết thúc bằng `Done. n_clean = 94266 | train/test = 75457 / 18809`; bước 2 báo `85 passed`.
+5. Kết quả mong đợi: bước 1 kết thúc bằng `Done. n_clean = 94266 | train/test = 75457 / 18809`; bước 2 báo `127 passed` khi đã cài `requirements-ui.txt` (85 kiểm thử dự án + 9 kiểm thử giao diện + 5 kiểm thử thực hành + 28 kiểm thử phần cải tiến).
 
-Các notebook khác (chỉ **hiển thị** kết quả, đã chạy sẵn, mở ra xem được ngay; không đọc tập test):
+Khi báo cáo, ưu tiên giao diện `app.py` hoặc mở output đã lưu trong notebook
+01, 03, 04, 05; không cần bấm **Run All**. Notebook 00 và 02 là công cụ chạy
+quy trình/huấn luyện, chưa có output thực thi lưu sẵn. Chạy lại notebook EDA
+01 cần dữ liệu trung gian và train; notebook kết quả 03–05 chỉ đọc báo cáo
+đã xuất, không đọc tập test.
 
 | Notebook | Nội dung |
 |---|---|
@@ -35,6 +39,8 @@ Các notebook khác (chỉ **hiển thị** kết quả, đã chạy sẵn, mở
 | `02_colab_baseline_train.ipynb` | Baseline nhỏ chạy trên Colab (~2 phút), tải `train.parquet` lên |
 | `03_week2_results.ipynb` | Kết quả tuần 2 |
 | `04_week3_results.ipynb` | Kết quả tuần 3 |
+| `05_week3_extra_results.ipynb` | Boosting CV, overfit, độ quan trọng đặc trưng, đường cong học |
+| `06_thuc_hanh_nhanh.ipynb` | Thực hành trên tập con train: sửa Pipeline/siêu tham số, chạy CV và vẽ phần dư; đã có output |
 
 ## 3. Cách B: Jupyter Lab trong trình duyệt
 

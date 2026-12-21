@@ -1,0 +1,13 @@
+# Exact versions of the viewer-only packages (in addition to requirements-lock.txt). Install with:
+#   pip install -r requirements-lock.txt -r requirements-ui-lock.txt
+altair==6.3.0
+click==8.5.1
+itsdangerous==2.2.0
+protobuf==7.36.2
+pydeck==0.9.3
+python-multipart==0.0.34
+starlette==1.10.0
+streamlit==1.67.0
+uvicorn==0.54.0
+watchdog==7.1.0
+websockets==17.4

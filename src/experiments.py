@@ -213,7 +213,7 @@ def main():
     if args.quick:
         dev = make_dev_sample(train, 2000)
         cfgs = [dict(experiment="main", feature_set="main", encoder="target", scaler="standard", model=m) for m in MODELS]
-        out = run_experiments(cfgs, dev, results_path=config.TABLES / "week2_quick_check.csv", n_splits=2)
+        out = run_experiments(cfgs, dev, n_jobs=1, results_path=config.TABLES / "week2_quick_check.csv", n_splits=2)
         print(out.groupby("model")[["rmse", "mae", "r2"]].mean())
         return
     dev = make_dev_sample(train)

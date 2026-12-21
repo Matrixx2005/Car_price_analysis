@@ -1,0 +1,474 @@
+{
+  "created_at": "2026-12-21T14:49:08",
+  "config_id": "c08b30ae0ba7",
+  "model": "hgb",
+  "cleaning": "week1_rule",
+  "n_train": 75457,
+  "n_train_used": 75452,
+  "features": {
+    "categorical": [
+      "brand",
+      "model",
+      "fuel_type",
+      "transmission",
+      "body_type",
+      "country_code",
+      "seller_type",
+      "drive_train",
+      "body_color"
+    ],
+    "numeric": [
+      "production_year",
+      "vehicle_age",
+      "mileage_km",
+      "power_kw",
+      "engine_cc",
+      "nr_seats"
+    ]
+  },
+  "reference_year": 2025,
+  "calibration": {
+    "method": "by_band",
+    "alpha": 0.1,
+    "global": [
+      -0.21031092812606017,
+      0.22976164455846107
+    ],
+    "bands": {
+      "<10k": [
+        -0.6118707489711929,
+        0.5482594425363025
+      ],
+      "10-20k": [
+        -0.2371581832020902,
+        0.23832761144162987
+      ],
+      "20-40k": [
+        -0.18208846949405366,
+        0.18989169093227745
+      ],
+      "40-80k": [
+        -0.1718124688674032,
+        0.17980096323377565
+      ],
+      "80-160k": [
+        -0.17690350815756065,
+        0.1998709707674394
+      ],
+      ">=160k": [
+        -0.2183462909607953,
+        0.2641201072793719
+      ]
+    }
+  },
+  "cv": {
+    "mae": 5804.043983789094,
+    "medape_pct": 7.392643176565136,
+    "r2": 0.8556185886547218,
+    "coverage": 0.8997972355116158
+  },
+  "evaluated_on_test": false,
+  "sklearn": "1.9.1",
+  "choices": {
+    "brand_models": {
+      "Alfa Romeo": [
+        "147",
+        "156",
+        "159",
+        "166",
+        "Brera",
+        "GT",
+        "Giulia",
+        "Giulietta",
+        "Junior",
+        "MiTo",
+        "Spider",
+        "Stelvio",
+        "Tonale"
+      ],
+      "Aston Martin": [
+        "DB11",
+        "DB9",
+        "DBS",
+        "DBX",
+        "V8",
+        "Vanquish",
+        "Vantage"
+      ],
+      "Audi": [
+        "A1",
+        "A3",
+        "A4",
+        "A4 allroad",
+        "A5",
+        "A6",
+        "A6 allroad",
+        "A6 e-tron",
+        "A7",
+        "A8",
+        "Q2",
+        "Q3",
+        "Q4 e-tron",
+        "Q5",
+        "Q6 e-tron",
+        "Q7",
+        "Q8",
+        "Q8 e-tron",
+        "RS Q3",
+        "RS Q8",
+        "RS3",
+        "RS4",
+        "RS5",
+        "RS6",
+        "RS7",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "SQ5",
+        "SQ6 e-tron",
+        "SQ7",
+        "SQ8",
+        "TT",
+        "e-tron",
+        "e-tron GT"
+      ],
+      "BMW": [
+        "114",
+        "116",
+        "118",
+        "120",
+        "125",
+        "128",
+        "135",
+        "140",
+        "216",
+        "218",
+        "220",
+        "225",
+        "230",
+        "235",
+        "240",
+        "316",
+        "318",
+        "320",
+        "325",
+        "328",
+        "330",
+        "335",
+        "340",
+        "418",
+        "420",
+        "425",
+        "428",
+        "430",
+        "435",
+        "440",
+        "518",
+        "520",
+        "523",
+        "525",
+        "528",
+        "530",
+        "535",
+        "540",
+        "545",
+        "550",
+        "630",
+        "640",
+        "650",
+        "730",
+        "740",
+        "745",
+        "750",
+        "760",
+        "840",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M550",
+        "M6",
+        "M8",
+        "M850",
+        "X1",
+        "X2",
+        "X2 M",
+        "X3",
+        "X3 M",
+        "X4",
+        "X4 M",
+        "X5",
+        "X5 M",
+        "X6",
+        "X6 M",
+        "X7",
+        "X7 M",
+        "XM",
+        "Z3",
+        "Z4",
+        "Z4 M",
+        "i3",
+        "i4",
+        "i5",
+        "i7",
+        "i8",
+        "iX",
+        "iX3"
+      ],
+      "BYD": [
+        "Seal U"
+      ],
+      "Ford": [
+        "Fiesta",
+        "Focus"
+      ],
+      "Honda": [
+        "Accord",
+        "CR-V",
+        "Civic",
+        "HR-V",
+        "Insight",
+        "Jazz"
+      ],
+      "Hyundai": [
+        "SANTA FE",
+        "i10",
+        "i20",
+        "i30",
+        "i40",
+        "iX20",
+        "iX35"
+      ],
+      "Maserati": [
+        "Ghibli",
+        "GranTurismo",
+        "Grecale",
+        "Levante"
+      ],
+      "Maybach": [
+        "57"
+      ],
+      "Mercedes-Benz": [
+        "A 180",
+        "A 200",
+        "A 250",
+        "AMG GT",
+        "B 180",
+        "B 200",
+        "B 250",
+        "C 180",
+        "C 200",
+        "C 220",
+        "C 300",
+        "C 63 AMG",
+        "CLA 180",
+        "CLA 200",
+        "CLA 220",
+        "CLA 250",
+        "CLE 200",
+        "CLE 220",
+        "CLE 300",
+        "CLE 53 AMG",
+        "E 200",
+        "E 220",
+        "E 300",
+        "E 450",
+        "E 53 AMG",
+        "EQA 250",
+        "EQB 250",
+        "EQE 300",
+        "EQE SUV",
+        "EQS",
+        "EQS SUV",
+        "G 450",
+        "G 500",
+        "G 580",
+        "G 63 AMG",
+        "GLA 180",
+        "GLA 200",
+        "GLA 250",
+        "GLB 180",
+        "GLB 200",
+        "GLC 200",
+        "GLC 220",
+        "GLC 300",
+        "GLC 63 AMG",
+        "GLE 300",
+        "GLE 350",
+        "GLE 400",
+        "GLE 450",
+        "GLE 53 AMG",
+        "GLE 63 AMG",
+        "GLS 450",
+        "S 350",
+        "S 450",
+        "S 580",
+        "S 63 AMG",
+        "SL 43 AMG",
+        "SL 63 AMG",
+        "V 220",
+        "V 250",
+        "V 300",
+        "Vito"
+      ],
+      "Porsche": [
+        "718",
+        "718 Spyder",
+        "911",
+        "991",
+        "992",
+        "996",
+        "997",
+        "Boxster",
+        "Cayenne",
+        "Cayman",
+        "Macan",
+        "Panamera",
+        "Targa",
+        "Taycan"
+      ],
+      "Rolls-Royce": [
+        "Ghost",
+        "Wraith"
+      ],
+      "SsangYong": [
+        "Rexton",
+        "Tivoli"
+      ],
+      "Suzuki": [
+        "Across",
+        "Alto",
+        "Baleno",
+        "Celerio",
+        "Grand Vitara",
+        "Ignis",
+        "Jimny",
+        "S-Cross",
+        "SX4",
+        "SX4 S-Cross",
+        "Splash",
+        "Swace",
+        "Swift",
+        "Vitara",
+        "Wagon R+"
+      ],
+      "Volkswagen": [
+        "Golf",
+        "Polo",
+        "Tiguan"
+      ],
+      "Volvo": [
+        "C30",
+        "C70",
+        "S40",
+        "S60",
+        "S80",
+        "S90",
+        "V40",
+        "V40 Cross Country",
+        "V50",
+        "V60",
+        "V60 Cross Country",
+        "V70",
+        "V90",
+        "V90 Cross Country",
+        "XC40",
+        "XC60",
+        "XC70",
+        "XC90"
+      ],
+      "smart": [
+        "forFour",
+        "forTwo"
+      ]
+    },
+    "fuel_type": [
+      "CNG",
+      "Diesel",
+      "Electric",
+      "Electric/Diesel",
+      "Electric/Gasoline",
+      "Gasoline",
+      "LPG",
+      "Others"
+    ],
+    "transmission": [
+      "Automatic",
+      "Manual",
+      "Semi-automatic"
+    ],
+    "body_type": [
+      "Compact",
+      "Convertible",
+      "Coupe",
+      "Off-Road/Pick-up",
+      "Other",
+      "Sedan",
+      "Station wagon",
+      "Van"
+    ],
+    "country_code": [
+      "AT",
+      "BE",
+      "DE",
+      "ES",
+      "FR",
+      "IT",
+      "LU",
+      "NL"
+    ],
+    "seller_type": [
+      "Dealer",
+      "PrivateSeller"
+    ],
+    "drive_train": [
+      "4WD",
+      "Front Wheel Drive",
+      "Rear Wheel Drive"
+    ],
+    "body_color": [
+      "Beige",
+      "Black",
+      "Blue",
+      "Bronze",
+      "Brown",
+      "Gold",
+      "Green",
+      "Grey",
+      "Orange",
+      "Red",
+      "Silver",
+      "Violet",
+      "White",
+      "Yellow"
+    ],
+    "numeric": {
+      "production_year": {
+        "p01": 2001.0,
+        "median": 2020.0,
+        "p99": 2025.0
+      },
+      "mileage_km": {
+        "p01": 15.0,
+        "median": 76886.0,
+        "p99": 298000.0
+      },
+      "power_kw": {
+        "p01": 61.0,
+        "median": 184.0,
+        "p99": 483.36999999999534
+      },
+      "engine_cc": {
+        "p01": 998.0,
+        "median": 1998.0,
+        "p99": 4806.0
+      },
+      "nr_seats": {
+        "p01": 2.0,
+        "median": 5.0,
+        "p99": 7.0
+      }
+    }
+  }
+}

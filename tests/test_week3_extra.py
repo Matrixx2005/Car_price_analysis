@@ -7,6 +7,7 @@ from src import pipelines, week3_extra as ex
 from src.pipelines import CAT_MAIN, CAT_WITH_VERSION, NUM, build_estimator, make_model
 from src.reporting_week3_extra import _spearman
 from tests.test_week2_pipelines import make_frame
+from tests.conftest import needs_train_data
 
 
 def test_boosting_is_available_but_not_part_of_the_week2_and_week3_model_lists():
@@ -86,6 +87,7 @@ def test_diag_task_returns_train_and_validation_metrics_and_permutation_rows():
     assert len(perm) == (len(X.columns) + 2) * ex.N_REPEATS and all(p["name"] == "ridge_x" for p in perm)
 
 
+@needs_train_data
 def test_signatures_depend_on_settings_and_model_entries_use_frozen_files_only(monkeypatch):
     sig = ex.hgb_signature(1000)
     assert sig["scope"] == "week3_hgb_full" and sig["n_hgb"] == ex.N_HGB and "hgb_default" in sig
