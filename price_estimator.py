@@ -76,5 +76,7 @@ def range_warnings(inputs: dict, meta: dict) -> list[str]:
     for c, r in meta["choices"]["numeric"].items():
         v = inputs.get(c)
         if v is not None and not (r["p01"] <= v <= r["p99"]):
-            out.append(f"{names.get(c, c)} = {v:,.0f} nằm ngoài khoảng 1%–99% của dữ liệu huấn luyện ({r['p01']:,.0f}–{r['p99']:,.0f}).")
+            fmt = "{:.0f}" if c == "production_year" else "{:,.0f}"          # a year has no thousands separator
+            out.append(f"{names.get(c, c)} = {fmt.format(v)} nằm ngoài khoảng 1%–99% của dữ liệu huấn luyện "
+                       f"({fmt.format(r['p01'])}–{fmt.format(r['p99'])}).")
     return out

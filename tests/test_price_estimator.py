@@ -35,6 +35,8 @@ def test_estimate_uses_the_model_and_warns_outside_the_training_range():
     out = pe.estimate(Fixed(), META, {"brand": "BMW", "production_year": 2018, "mileage_km": 900_000})
     assert out["price"] == 15_000 and out["low"] == pytest.approx(15_000 * np.exp(-0.2))
     assert len(out["warnings"]) == 1 and "Số km" in out["warnings"][0]
+    old = pe.range_warnings({"production_year": 1950}, META)
+    assert old == ["Năm sản xuất = 1950 nằm ngoài khoảng 1%–99% của dữ liệu huấn luyện (1990–2025)."]
 
 
 def test_version_mismatch_is_reported():
@@ -66,3 +68,13 @@ def test_estimate_page_gives_a_price_inside_its_interval():
     price = float(app.metric[0].value.replace(",", "").split()[0])
     low, high = (float(x.replace(",", "")) for x in app.metric[1].value.replace(" EUR", "").split(" – "))
     assert 0 < low < price < high
+
+
+@pytest.mark.skipif(not pe.available(), reason="needs models/price_model_meta.json")
+def test_changing_the_brand_updates_the_model_list_before_submitting():
+    app = _app().run()
+    app.sidebar.radio[0].set_value("Ước tính giá").run()
+    meta = pe.load_meta()
+    other = sorted(meta["choices"]["brand_models"])[-1]
+    app.selectbox[0].set_value(other).run()
+    assert app.selectbox[1].options[:-1] == meta["choices"]["brand_models"][other]

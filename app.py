@@ -30,12 +30,15 @@ def render_estimator():
     st.info(f"Mô hình boosting (HGB) được chọn bằng CV trên tập train; MAE CV ≈ {meta['cv']['mae']:,.0f} EUR, "
             f"khoảng 90% chứa giá thật ở {meta['cv']['coverage'] * 100:.1f}% tin đăng (CV). "
             "Mô hình này KHÔNG được đánh giá trên tập test (tập test đã dùng một lần ở tuần 3).")
+    # Brand and model stay OUTSIDE the form: widgets inside a form only update on submit, so the model list would
+    # otherwise keep showing the previous brand's models.
+    b1, b2 = st.columns(2)
+    brand = b1.selectbox("Hãng", sorted(ch["brand_models"]))
+    model = b2.selectbox("Dòng xe", ch["brand_models"][brand] + [UNKNOWN], key=f"est_model_{brand}")
     with st.form("estimate"):
         c1, c2, c3 = st.columns(3)
-        brand = c1.selectbox("Hãng", sorted(ch["brand_models"]))
-        model = c1.selectbox("Dòng xe", ch["brand_models"][brand] + [UNKNOWN])
-        year = c2.number_input("Năm sản xuất", 1950, meta["reference_year"], int(num["production_year"]["median"]))
-        mileage = c2.number_input("Số km đã đi", 0, 2_000_000, int(num["mileage_km"]["median"]), step=5_000)
+        year = c1.number_input("Năm sản xuất", 1950, meta["reference_year"], int(num["production_year"]["median"]))
+        mileage = c1.number_input("Số km đã đi", 0, 2_000_000, int(num["mileage_km"]["median"]), step=5_000)
         power = c2.number_input("Công suất (kW)", 0, 1_500, int(num["power_kw"]["median"]))
         engine = c3.number_input("Dung tích (cc, 0 = không rõ)", 0, 9_000, int(num["engine_cc"]["median"]), step=100)
         seats = c3.number_input("Số chỗ", 1, 9, int(num["nr_seats"]["median"]))

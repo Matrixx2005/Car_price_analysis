@@ -7,7 +7,7 @@ slide thì cần chuẩn bị riêng.
 
 ## Đã kiểm tra
 
-- **125 kiểm thử đạt** (21/12/2026): 85 kiểm thử dự án, 9 kiểm thử giao diện, 5 kiểm thử thực hành và 26 kiểm thử phần cải tiến, sau khi cài `requirements-ui.txt`.
+- **126 kiểm thử đạt** (21/12/2026): 85 kiểm thử dự án, 9 kiểm thử giao diện, 5 kiểm thử thực hành và 27 kiểm thử phần cải tiến, sau khi cài `requirements-ui.txt`.
 - **Cải tiến sau tuần 3** (chỉ train): lọc nhãn lỗi, khoảng giá 90%, trang Ước tính giá — xem `reports/improvements_report.md`. Kết quả test tuần 3 giữ nguyên.
 - Thư viện đang cài không có xung đột phụ thuộc theo `pip check`.
 - Tuần 2: 112 cấu hình × 5 fold; xác nhận toàn train: 12 cấu hình × 5 fold.

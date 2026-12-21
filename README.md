@@ -22,8 +22,8 @@ Giao diện sử dụng bảng/biểu đồ có sẵn, không cần tải datase
 `test.parquet`. Khi trình bày, không chạy `main.py`, các lệnh thí nghiệm hay
 `src.final_eval`; xem notebook 03–05 bằng output đã lưu nếu cần phương án dự phòng.
 
-Rà soát ngày 21/12/2026: **125 kiểm thử đạt** khi đã cài `requirements-ui.txt`
-(85 kiểm thử dự án + 9 kiểm thử giao diện + 5 kiểm thử thực hành + 26 kiểm thử phần cải tiến). Xem `TIEN_DO_TUAN3.md` để chốt
+Rà soát ngày 21/12/2026: **126 kiểm thử đạt** khi đã cài `requirements-ui.txt`
+(85 kiểm thử dự án + 9 kiểm thử giao diện + 5 kiểm thử thực hành + 27 kiểm thử phần cải tiến). Xem `TIEN_DO_TUAN3.md` để chốt
 các con số và giới hạn cần nói khi báo cáo.
 
 **Kiểm thử tự động (GitHub Actions):** mỗi lần push, `.github/workflows/tests.yml` chạy pytest trên
@@ -76,7 +76,7 @@ python -m src.experiments --confirm    # xác nhận trên toàn bộ train (~16
 python -m src.week2_analysis           # bảng tổng hợp + biểu đồ
 python -m src.reporting_week2          # sinh reports/week2_report.md (tự kiểm chứng 14 phát biểu)
 python -m src.week2_extra              # phân tích bổ sung (~10-20 phút, 12 lõi); --quick để chạy thử, --plots để vẽ lại hình
-python -m pytest -v                    # 125 test nếu đã cài requirements-ui.txt
+python -m pytest -v                    # 126 test nếu đã cài requirements-ui.txt
 ```
 `src.week2_extra` chạy lại đúng cấu hình tốt nhất của mỗi mô hình trên cùng tập con 20.001 dòng và cùng 5 GroupKFold, ghi thêm:
 sai số trên phần train và phần validation từng fold (nhận diện quá khớp/chưa khớp), baseline trung vị theo fold,
@@ -95,7 +95,7 @@ python -m src.week3_select                    # đóng băng cấu hình
 python -m src.final_eval                      # đánh giá test, CHỈ MỘT LẦN (chương trình từ chối lần hai)
 python -m src.week3_analysis                  # bảng/biểu đồ + phân tích phần dư
 python -m src.reporting_week3                 # sinh reports/week3_report.md
-python -m pytest -v                           # 125 test nếu đã cài requirements-ui.txt
+python -m pytest -v                           # 126 test nếu đã cài requirements-ui.txt
 ```
 Mọi lựa chọn chỉ dựa trên CV trên train; tập test chỉ được đọc bởi `src/final_eval.py`. Xem `HUONG_DAN_TUAN3.md` và `reports/week3_report.md`.
 
