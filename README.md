@@ -25,6 +25,10 @@ Rà soát ngày 20/11/2026: **99 kiểm thử đạt** khi đã cài `requiremen
 (85 kiểm thử dự án + 9 kiểm thử giao diện + 5 kiểm thử thực hành). Xem `TIEN_DO_TUAN3.md` để chốt
 các con số và giới hạn cần nói khi báo cáo.
 
+**Kiểm thử tự động (GitHub Actions):** mỗi lần push, `.github/workflows/tests.yml` chạy pytest trên
+Windows/Python 3.13. Repo không chứa `train.parquet`, nên trên GitHub 2 kiểm thử cần dữ liệu thật
+được bỏ qua (97 đạt, 2 bỏ qua); trên máy có dữ liệu cả 99 đều chạy.
+
 ## Bắt đầu nhanh (người mới clone repo, muốn tái lập dữ liệu)
 
 Yêu cầu: Python 3.13 (3.12 trở lên), Git, khoảng 2 GB ổ đĩa trống, kết nối mạng (tải 548 MB dữ liệu từ Zenodo, một lần).
@@ -47,7 +51,7 @@ Linux/macOS: thay `.\.venv\Scripts\Activate.ps1` bằng `source .venv/bin/activa
 Sau `python main.py` bạn có thể chạy các lệnh của tuần 2-3 bên dưới (cần `train.parquet`). Lưu ý:
 - Các lệnh thí nghiệm có "chữ ký" chống trộn kết quả; nếu báo chữ ký khác (ví dụ khác phiên bản thư viện), xóa file kết quả và file chữ ký tương ứng rồi chạy lại, hoặc cứ dùng kết quả có sẵn.
 - **Không chạy lại `python -m src.final_eval`**: tập test đã được đánh giá một lần (file `reports/tables/week3_test_evaluation_done.json`), chương trình sẽ từ chối.
-- Tái lập đúng phiên bản thư viện (Windows): `pip install -r requirements-lock.txt`.
+- Tái lập đúng phiên bản thư viện (Windows): `pip install -r requirements-lock.txt` (thêm `-r requirements-ui-lock.txt` cho giao diện).
 
 ## Chạy lại toàn bộ từ dataset gốc (PowerShell, Windows)
 

@@ -10,6 +10,7 @@ from src import final_eval, pipelines, week3_experiments as w3, week3_select
 from src.pipelines import DEFAULT_PARAMS, MODELS, make_model
 from src.transformers import RareCategoryGrouper, drop_extreme_prices
 from tests.test_week2_pipelines import make_frame
+from tests.conftest import needs_train_data
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 
@@ -156,6 +157,7 @@ def test_only_final_eval_reads_the_test_split():
     assert "test.parquet" not in inspect.getsource(week3_select)           # freezing never touches the test split
 
 
+@needs_train_data
 def test_final_eval_refuses_second_run_and_missing_or_stale_freeze(tmp_path):
     marker, frozen = tmp_path / "done.json", tmp_path / "frozen.json"
     with pytest.raises(FileNotFoundError):
