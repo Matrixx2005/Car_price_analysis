@@ -22,9 +22,8 @@ Giao diện sử dụng bảng/biểu đồ có sẵn, không cần tải datase
 `test.parquet`. Khi trình bày, không chạy `main.py`, các lệnh thí nghiệm hay
 `src.final_eval`; xem notebook 03–05 bằng output đã lưu nếu cần phương án dự phòng.
 
-Rà soát ngày 21/12/2026: **127 kiểm thử đạt** khi đã cài `requirements-ui.txt`
-(85 kiểm thử dự án + 9 kiểm thử giao diện + 5 kiểm thử thực hành + 28 kiểm thử phần cải tiến). Xem `TIEN_DO_TUAN3.md` để chốt
-các con số và giới hạn cần nói khi báo cáo.
+Rà soát ngày 23/12/2026 (sau khi thiết kế lại giao diện): **179 kiểm thử đạt** khi đã cài `requirements-ui.txt`.
+Xem `TIEN_DO_TUAN3.md` để chốt các con số và giới hạn cần nói khi báo cáo.
 
 **Kiểm thử tự động (GitHub Actions):** mỗi lần push, `.github/workflows/tests.yml` chạy pytest trên
 Windows/Python 3.13 với đúng phiên bản trong các file lock. Repo không chứa `train.parquet`, nên trên GitHub 2 kiểm thử cần dữ liệu thật
@@ -138,12 +137,22 @@ Không cần tải dataset hoặc chạy lại thí nghiệm. Cài riêng các t
 .\.venv\Scripts\python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Mở `http://localhost:8501`. Giao diện có 5 mục: **Tổng quan, Dữ liệu, Tuần 2,
-Tuần 3, Phần dư**. Mỗi mục cho chọn bảng/biểu đồ có sẵn, tìm văn bản trong
-bảng, sắp xếp theo cột và tải bảng CSV gốc. Nếu thiếu file kết quả, giao diện
-hiện thông báo thay vì tự chạy lại pipeline.
+Mở `http://localhost:8501`. Các trang đi theo thứ tự một dự án học máy:
+**Tổng quan → 1 · Dữ liệu & EDA → 2 · Huấn luyện (Tuần 2) → 3 · Tinh chỉnh (Tuần 3)
+→ 4 · Đánh giá test 🔒 → 5 · Cải tiến**, và **Ước tính giá** để dùng thử mô hình.
+Mỗi trang có hàng chỉ số chính, biểu đồ tương tác (rê chuột để xem số, chọn chỉ số /
+mô hình / nhóm bằng nút bấm), một câu **Nhận xét** tính từ số liệu, và mục
+*Bảng số liệu & biểu đồ gốc* để tìm, sắp xếp, tải CSV gốc và xem PNG từ notebook.
+Nếu thiếu file kết quả, khối tương ứng hiện cảnh báo thay vì tự chạy lại pipeline.
 
-`app.py` chỉ dùng các CSV/PNG trong danh sách cho phép ở `result_viewer.py`,
+Mã giao diện: `app.py` (điều hướng), `views/` (mỗi trang một file), `ui/pages.py`
+(nội dung các trang), `ui/estimator.py` (Ước tính giá), `ui/charts.py` (biểu đồ Altair),
+`ui/theme.py` (bảng màu, định dạng số kiểu Việt Nam 1.234,5) và `.streamlit/config.toml`
+(theme). Mỗi họ mô hình giữ một màu cố định trên mọi trang (HGB xanh dương, Random Forest
+cam, SVR xanh ngọc, KNN vàng, Ridge hồng; mô hình không được nhấn mạnh màu xám); bảng màu
+đã được kiểm tra phân biệt được với người mù màu.
+
+`app.py` chỉ dùng các CSV/PNG/JSON trong danh sách cho phép ở `result_viewer.py`,
 giới hạn đường dẫn trong `reports/` kể cả khi có liên kết trỏ ra ngoài.
 Không import pipeline hoặc `src.config`, không mở `data/`, không huấn luyện,
 không gọi `final_eval` và không ghi vào bảng kết quả. Các bảng `week3_test_*`

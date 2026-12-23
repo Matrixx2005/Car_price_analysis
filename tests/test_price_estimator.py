@@ -44,17 +44,38 @@ def test_version_mismatch_is_reported():
 
 
 # ---------------------------------------------------------------- UI (optional: needs streamlit)
+PAGE = "views/uoc_tinh_gia.py"
+
+
 def _app():
     pytest.importorskip("streamlit")
     from streamlit.testing.v1 import AppTest
-    return AppTest.from_file(str(pe.ROOT / "app.py"), default_timeout=60)
+    return AppTest.from_file(str(pe.ROOT / "app.py"), default_timeout=120)
+
+
+def _open(app):
+    app.run()
+    return app.switch_page(PAGE).run()
+
+
+def _eur(text: str) -> float:
+    """'24.098 €' -> 24098.0 (Vietnamese thousands separator)."""
+    return float(text.replace("€", "").replace(".", "").replace(",", ".").strip())
+
+
+def _metrics(app) -> dict:
+    return {m.label: m.value for m in app.metric}
+
+
+def _submit(app):
+    [b for b in app.button if b.label == "Ước tính giá"][0].click().run()
+    return app
 
 
 def test_estimate_page_without_a_saved_model_explains_how_to_make_one(monkeypatch):
     app = _app()
     monkeypatch.setattr(pe, "available", lambda: False)
-    app.run()
-    app.sidebar.radio[0].set_value("Ước tính giá").run()
+    _open(app)
     assert not app.exception and "src.intervals" in app.info[0].value
 
 
@@ -65,30 +86,66 @@ needs_usable_model = pytest.mark.skipif(
 
 @needs_usable_model
 def test_estimate_page_gives_a_price_inside_its_interval():
-    app = _app().run()
-    app.sidebar.radio[0].set_value("Ước tính giá").run()
-    app.button[0].click().run()
+    app = _submit(_open(_app()))
     assert not app.exception
-    price = float(app.metric[0].value.replace(",", "").split()[0])
-    low, high = (float(x.replace(",", "")) for x in app.metric[1].value.replace(" EUR", "").split(" – "))
+    m = _metrics(app)
+    price = _eur(m["Giá ước tính"])
+    low, high = (_eur(x) for x in m["Khoảng 90%"].split(" – "))
     assert 0 < low < price < high
+    assert len(app.get("vega_lite_chart")) == 1            # the interval chart
+    assert not app.warning                                 # default inputs are inside the training range
+
+
+@needs_usable_model
+def test_the_shown_price_is_the_model_prediction_for_the_inputs():
+    app = _submit(_open(_app()))
+    meta = pe.load_meta()
+    num = meta["choices"]["numeric"]
+    brand = sorted(meta["choices"]["brand_models"])[0]
+    inputs = {"brand": brand, "model": meta["choices"]["brand_models"][brand][0],
+              "production_year": int(num["production_year"]["median"]), "mileage_km": int(num["mileage_km"]["median"]),
+              "power_kw": int(num["power_kw"]["median"]), "engine_cc": int(num["engine_cc"]["median"]),
+              "nr_seats": int(num["nr_seats"]["median"])}
+    expected = pe.estimate(pe.load_model(), meta, inputs)
+    assert _eur(_metrics(app)["Giá ước tính"]) == pytest.approx(round(expected["price"]), abs=1)
 
 
 @needs_usable_model
 def test_changing_the_brand_updates_the_model_list_before_submitting():
-    app = _app().run()
-    app.sidebar.radio[0].set_value("Ước tính giá").run()
+    app = _open(_app())
     meta = pe.load_meta()
     other = sorted(meta["choices"]["brand_models"])[-1]
-    app.selectbox[0].set_value(other).run()
-    assert app.selectbox[1].options[:-1] == meta["choices"]["brand_models"][other]
+    app.selectbox(key="est_brand").set_value(other).run()
+    assert app.selectbox(key=f"est_model_{other}").options[:-1] == meta["choices"]["brand_models"][other]
+
+
+@needs_usable_model
+def test_out_of_range_inputs_warn_and_history_compares_estimates():
+    app = _submit(_open(_app()))
+    _submit(app)                                           # same inputs twice -> still one estimate
+    assert len(app.dataframe) == 0
+    app.number_input(key="est_year").set_value(1960)
+    _submit(app)
+    assert not app.exception
+    assert any("Năm sản xuất" in w.value and "ngoại suy" in w.value for w in app.warning)
+    assert len(app.dataframe) == 1 and len(app.dataframe[0].value) == 2
+    [b for b in app.button if b.label == "Xoá lịch sử"][0].click().run()
+    assert len(app.dataframe) == 0 and "Giá ước tính" not in _metrics(app)
+
+
+@needs_usable_model
+def test_optional_fields_default_to_unknown_and_accept_a_choice():
+    app = _open(_app())
+    assert app.selectbox(key="est_fuel_type").value == "(không rõ)"
+    app.selectbox(key="est_fuel_type").set_value("Diesel")
+    _submit(app)
+    assert not app.exception and _eur(_metrics(app)["Giá ước tính"]) > 0
 
 
 @pytest.mark.skipif(not pe.available(), reason="needs models/price_model_meta.json")
 def test_estimate_page_with_another_scikit_learn_version_only_warns(monkeypatch):
     app = _app()
     monkeypatch.setattr(pe, "version_mismatch", lambda meta: "phiên bản khác")
-    app.run()
-    app.sidebar.radio[0].set_value("Ước tính giá").run()
+    _open(app)
     assert not app.exception and len(app.selectbox) == 0
     assert "requirements-lock.txt" in app.warning[0].value

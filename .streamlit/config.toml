@@ -1,0 +1,21 @@
+# Viewer theme: one light theme so the chart palette (validated on white) always sits on the surface it was checked on.
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f6f9"
+textColor = "#191919"
+linkColor = "#1b64be"
+borderColor = "#e3e6eb"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+
+[theme.sidebar]
+backgroundColor = "#f4f6f9"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

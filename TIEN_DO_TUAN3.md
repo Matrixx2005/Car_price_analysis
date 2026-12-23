@@ -27,7 +27,7 @@ lúc `2026-11-06T20:45:01`; không chạy lại `src.final_eval`.
 ## Mở để báo cáo
 
 1. Bấm đúp `XEM_KET_QUA.cmd`, hoặc chạy `.\.venv\Scripts\python -m streamlit run app.py --server.address 127.0.0.1`.
-2. Vào `http://localhost:8501`. Trình bày theo thứ tự Tổng quan → Dữ liệu → Tuần 2 → Tuần 3 → Phần dư.
+2. Vào `http://localhost:8501`. Trình bày theo thứ tự các trang ở thanh bên: Tổng quan → 1 · Dữ liệu & EDA → 2 · Huấn luyện → 3 · Tinh chỉnh → 4 · Đánh giá test → 5 · Cải tiến → Ước tính giá (sai số theo nhóm và phần dư nằm ở trang 2–4).
 3. Nếu không chạy được giao diện, mở output đã lưu của notebook 03–05 hoặc các báo cáo `reports/week2_report.md`, `reports/week3_report.md`, `reports/week3_extra_report.md`.
 4. Khi trình bày không chạy `main.py`, không bấm Run All notebook 00 và không chạy lại thí nghiệm.
 
